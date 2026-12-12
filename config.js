@@ -8,13 +8,13 @@ window.QF_CONFIG = {
   brand: "QuarterFuel",
 
   gumroad: {
-    // Product ID from Gumroad → Product → Share (or the URL of the product's API).
-    // Example: "qfpro" for https://gumroad.com/l/qfpro  (the ID is the part after /l/)
-    productId: "",
+    // Product ID from Gumroad → Product → Content → "License key" block.
+    // Products created after 2023-01-09 must use this ID (not the permalink).
+    productId: "_CG6hOcheP5UP0eOmwcLjQ==",
 
-    // Public checkout links, one per plan.
-    annualUrl: "",     // e.g. "https://yourname.gumroad.com/l/qf-pro"
-    lifetimeUrl: "",   // e.g. "https://yourname.gumroad.com/l/qf-pro-lifetime"
+    // Public product links, one per version (option = Gumroad version id).
+    annualUrl: "https://labcraftdigital.gumroad.com/l/quarterfuel-pro?option=s0DYFgxY2j4AwPjKDa7scA%3D%3D",
+    lifetimeUrl: "https://labcraftdigital.gumroad.com/l/quarterfuel-pro?option=pqlLSikbgFB7G7nmjChz-Q%3D%3D",
 
     // Gumroad's license verification endpoint. Leave as-is.
     verifyUrl: "https://api.gumroad.com/v2/licenses/verify"
@@ -33,5 +33,5 @@ window.QF_CONFIG = {
   // Extra offline grace after a failed re-check (days).
   offlineGraceDays: 45,
 
-  version: "1.0.0"
+  version: "1.0.1"
 };
