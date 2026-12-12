@@ -471,7 +471,7 @@
     const setup = $("#setupNote");
     if (!cfg.productId || !url) {
       setup.classList.add("show");
-      setup.innerHTML = "Checkout isn't switched on in this build yet — the license field below is inactive until it is.<br><span style='opacity:.7;font-size:11px'>Owner: set gumroad.productId, annualUrl and lifetimeUrl in config.js.</span>";
+      setup.innerHTML = "Pro checkout isn't connected on this build yet. The calculator and the free tier work fully without it — the license field activates once the store is linked.";
     } else setup.classList.remove("show");
     $("#btnActivate").disabled = false;
     $("#proBackdrop").classList.add("open");
