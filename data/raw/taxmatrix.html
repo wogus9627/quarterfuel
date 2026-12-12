@@ -1,0 +1,1924 @@
+<!DOCTYPE html>
+<html ><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>IFTA, Inc. International Fuel Tax Association</title>
+	  <!-- Favicons -->
+<link rel="icon" type="image/png" href="favicon-16x16.png" sizes="16x16">
+<link rel="icon" type="image/png" href="favicon-32x32.png" sizes="32x32">
+<link rel="icon" type="image/png" href="favicon-96x96.png" sizes="96x96">
+	
+  <base target="_self"> 
+
+  <link rel="stylesheet" href="https://www.iftach.org/files/4.3.1/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://www.iftach.org/files/MDB-Pro_4.19.0/css/mdb.min.css">
+  <link href="https://www.iftach.org/files/fontawesome6/css/all.css" rel="stylesheet"> 
+
+  <link href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.0.3/css/font-awesome.css' rel='stylesheet'>
+  <link rel="stylesheet" type="text/css" href="https://www.iftach.org/files/css/mainlogin2.css">
+	
+    <script src="https://www.iftach.org/files/js/jquery-3.5.1.slim.min2.js"></script>
+    <script src="https://www.iftach.org/files/js/popper.min.js"></script>
+ 
+<script>
+
+    $(document).ready(function() {
+        $('#userForm').submit(function(event) {
+            event.preventDefault(); // Prevent default form submission
+
+            // Show that something is loading
+            $('#response').html("<b>Loading response...</b>");
+
+            $.ajax({
+                type: 'POST',
+                url: 'https://www.iftach.org/reg/post_User_ID.php', 
+                data: $(this).serialize()
+            })
+            .done(function(data) {
+                $('#response').html(data); // Show the response
+
+                // On success, close the modal after 3 seconds if the response matches
+             
+                    setTimeout(function() { 
+                        $('#Modal1').modal('hide'); // Close the modal using Bootstrap's method
+						 
+					$('.modal-backdrop').remove();
+                    }, 3000); // 3 seconds
+                 
+            })
+            .fail(function() {
+                // In case of failure
+                alert("Posting failed.ID");
+            });
+        });
+    });
+
+
+
+
+$(document).ready(function(){
+    $('#userForm2').submit(function(){
+     
+        // show that something is loading
+		
+        $('#response2').html("<b>Loading response...</b>");
+         
+        /*
+         * 'post_receiver.php' - where you will pass the form data
+         * $(this).serialize() - to easily read form data
+         * function(data){... - data contains the response from post_receiver.php
+         */
+        $.ajax({
+            type: 'POST',
+            url: 'https://www.iftach.org/reg/post_User_password.php', 
+            data: $(this).serialize()
+        })
+               .done(function(data){
+             
+			$('#response2').html(data);// show the response
+			
+			// on success close the modal after 3 seconds.
+		
+				setTimeout(function(){ 
+					$('#settingspass').hide();
+					 
+					$('.modal-backdrop').remove();
+				}, 3000);
+ 		
+			 
+  
+        })
+        .fail(function() {
+         
+            // just in case posting your form failed
+            alert( "Posting failed." );
+             
+        });
+ 
+        // to prevent refreshing the whole page page
+        return false;
+ 
+    });
+});
+
+
+  $(document).ready(function() {
+	
+            $('#userForm3').submit(function(e) {
+				
+				 $('#responsewheel3').html("<img src='/images3/wheel.gif' width='25'>");//animation wheel that runs while php is running for a response.
+					// Set a timeout to hide the animation after 8 seconds
+					setTimeout(function() {
+						$('#responsewheel3').html(''); // Clear the content of the element to stop the animation
+					}, 5000); // 8000 milliseconds = 8 seconds
+                e.preventDefault();
+                $.ajax({
+                    type: "POST",
+					 
+                    url: 'https://www.iftach.org/user-login-2025-self-admin.php',
+					 dataType: "text",
+					 
+                    data: $(this).serialize(),
+                    success: function(data) {
+ 
+					
+function isURL(str) {
+  var pattern = new RegExp('^(https?:\\/\\/)?'+ // protocol
+  '((([a-z\\d]([a-z\\d-]*[a-z\\d])*)\\.?)+[a-z]{2,}|'+ // domain name
+  '((\\d{1,3}\\.){3}\\d{1,3}))'+ // OR ip (v4) address
+  '(\\:\\d+)?(\\/[-a-z\\d%_.~+]*)*'+ // port and path
+  '(\\?[;&a-z\\d%_.~+=-]*)?'+ // query string
+  '(\\#[-a-z\\d_]*)?$','i'); // fragment locator
+  return pattern.test(str);
+}
+
+ 
+
+if (data.indexOf("https://")>-1) {
+window.location.href = data;
+}else{
+$( "#toggle" ).effect( "shake" );
+ $('#response3').html(data);
+ // Set a timeout to clear the content after 5 seconds
+        setTimeout(function() {
+            $('#response3').html(''); // Clear the content
+        }, 11000); // 5000 milliseconds = 5 seconds	
+	 // Set a timeout to re-enable the login button after 5 minutes
+            setTimeout(function() {
+                button.prop("disabled", true);
+                button.removeClass("btn-disabled");
+            }, 300000); // 300000 milliseconds = 5 minutes
+	
+	
+	
+	
+}
+
+ 
+
+                    }
+                });
+            });
+        });
+
+ 
+</script>
+
+      <script src="https://www.iftach.org/files/js/jquery-1.10.2.js"></script><!-- this script and the one below are required for anywhere alogin and mobile versions to work.  This was added on 9/11/24 for updated anywhere login code--> 
+  <script src="https://www.iftach.org/files/js/jquery-ui.js"></script>
+  
+<script>
+    // Function to set a cookie
+    function setCookie(name, value, days) {
+        let expires = "";
+        if (days) {
+            let date = new Date();
+            date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+            expires = "; expires=" + date.toUTCString();
+        }
+        document.cookie = name + "=" + (value || "") + expires + "; path=/";
+    }
+
+    // Function to get a cookie by name
+    function getCookie(name) {
+        let nameEQ = name + "=";
+        let ca = document.cookie.split(';');
+        for (let i = 0; i < ca.length; i++) {
+            let c = ca[i].trim(); // Trim whitespace
+            if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
+        }
+        return null;
+    }
+
+    // Function to delete a cookie
+    function deleteCookie(name) {
+        document.cookie = name + "=; Max-Age=-99999999; path=/"; // Expire the cookie by setting a past expiration date
+    }
+
+    // Function to store the current page URL as a cookie
+    function setPageCookie() {
+        deleteCookie("currentPage"); // Remove old cookie first
+        let currentUrl = window.location.href;
+        setCookie("currentPage", currentUrl, 1); // Store for 1 day
+    }
+
+    // Run both onload functions together
+    window.onload = function () {
+        // Restore checkbox state
+        let isChecked = getCookie("secureAreaChecked");
+        let checkbox = document.getElementById("customCheck2");
+        if (checkbox && isChecked === "true") {
+            checkbox.checked = true;
+        }
+
+        // Add event listener to store checkbox state
+        if (checkbox) {
+            checkbox.addEventListener("change", function () {
+                setCookie("secureAreaChecked", this.checked, 30); // Store for 30 days
+            });
+        }
+
+        // Set page URL cookie
+        setPageCookie();
+    };
+</script>
+
+	
+   <link rel="stylesheet" type="text/css" href="https://www.iftach.org/files/css/login.css">	
+	
+		<style type="text/css">
+@media (min-width: 768px) {
+.navbar-brand.abs
+    {
+        position: absolute;
+        width: 100%;
+        left: 0;
+        text-align: center;
+    }
+}
+		
+.navbar {
+  padding:0rem;
+  
+}
+
+.dropdown .dropdown-menu {
+  border-radius:0;
+ }
+
+
+/* Medium devices (tablets, 768px and up) 
+The navbar toggle appears at this breakpoint */
+@media (min-width: 768px) {  
+.dropdown:hover .dropdown-menu {
+    display: block;
+    margin-top: 0;
+  border-radius:0;
+ }
+}
+
+	
+	.navbar-custom {
+    background-color: #2c73ad;
+}
+
+/* change the brand and text color */
+.navbar-custom .navbar-brand,
+.navbar-custom .navbar-text {
+    color: black;
+}
+
+/* change the link color */
+.navbar-custom .navbar-nav .nav-link {
+    color: #000;
+}
+
+/* change the color of active or hovered links */
+.navbar-custom .nav-item.active .nav-link,
+.navbar-custom .nav-item:hover .nav-link {
+    color: #000;
+}
+
+/* for dropdown only - change the color of droodown */
+.navbar-custom .dropdown-menu {
+    background-color: #2c73ad;
+	 border: 1px solid BLACK;
+	 width: 300px;
+}
+
+.navbar-custom .dropdown-item {
+    color: #ffffff;
+}
+
+.navbar-custom .dropdown-item:hover,
+.navbar-custom .dropdown-item:focus {
+    color: #191919;
+    background-color: #23cc23;
+}
+	.has-search { /* ADDED */
+  position: relative;
+}
+ 
+		
+ /* Might want to delete this later. */		
+@media (max-width: 750px) { /* ADDED */
+  .navbar-collapse {
+     max-height: 750px;
+    overflow-y: auto;
+   
+  }
+}
+		
+		nav .navbar-nav li a{
+  color: white !important;
+  }
+		
+		.navbar-nav > li{
+  padding-left:10px;
+  padding-right:10px;
+}
+			
+		nav .navbar-nav div a{
+  color: white !important;
+  }
+		
+		.navbar-nav > div{
+  padding-left:10px;
+  padding-right:10px;
+}	
+			
+a.nav-link {
+  text-decoration: none;
+ text-align: left;
+  font-weight: bold;
+  font-size: 14px;
+  position: relative;
+  display: inline-block;
+  z-index: 1;
+  padding: 5px;
+  left: -5px;
+}
+ 
+	
+		  
+@media (min-width: 768px) 
+	  { 
+a.nav-link {
+  text-decoration: none;
+ text-align: center;
+  font-weight:600;
+  font-size: 12px;
+  position: relative;
+  display: inline-block;
+  z-index: 1;
+  padding: 5px;
+  left: -5px;
+}
+	 
+	  
+	  }			
+/* tablet */			
+@media (min-width: 992px) 
+	 { 
+a.nav-link {
+  text-decoration: none;
+ text-align: center;
+  font-weight: bold;
+  font-size: 14px;
+  position: relative;
+  display: inline-block;
+  z-index: 1;
+  padding: 5px;
+  left: -5px;
+}
+ 
+	  } 
+	/*large screen */		
+	  @media (min-width: 1200px) 
+	  {
+a.nav-link {
+  text-decoration: none;
+ text-align: center;
+  font-weight: bold;
+  font-size: 14px;
+  position: relative;
+  display: inline-block;
+  z-index: 1;
+  padding: 5px;
+  left: -5px;
+}
+	  }	
+			
+	
+#secondaryNav {
+  justify-content: flex-end;
+  transition: all 0.5s; 
+}
+
+ 
+
+    /* EOS */
+ 
+ .container-search {
+     max-width: 600px;
+     margin: 40px auto
+ }
+
+ .searchbar {
+     position: relative;
+     min-width: 40px;
+     width: 0%;
+     height: 40px;
+     float: right;
+     overflow: hidden;
+     -webkit-transition: width 0.3s;
+     -moz-transition: width 0.3s;
+     -ms-transition: width 0.3s;
+     -o-transition: width 0.3s;
+     transition: width 0.3s
+ }
+
+ .searchbar-input {
+     top: 0;
+     right: 0;
+     border: 0;
+     outline: 0;
+     background: #ffffff;
+     width: 100%;
+     height: 30px;
+     margin: 0;
+     padding: 5px 1px 3px 5px;
+     font-size: 20px;
+     color: #000;
+	 margin-top: 5px;
+	  
+	 border-radius: 5px;
+ }
+
+ .searchbar-input::-webkit-input-placeholder {
+     color: #fff
+ }
+
+ .searchbar-input:-moz-placeholder {
+     color: #fff
+ }
+
+ .searchbar-input::-moz-placeholder {
+     color: #fff
+ }
+
+ .searchbar-input:-ms-input-placeholder {
+     color: #fff
+ }
+
+ .searchbar-icon,
+ .searchbar-submit {
+     width: 41px;
+     height: 40px;
+     display: block;
+     position: absolute;
+     top: 0;
+     font-family: verdana;
+     font-size: 22px;
+     right: 0;
+     padding: 0;
+     margin: 0;
+     border: 0;
+     outline: 0;
+     line-height: 40px;
+     text-align: center;
+     cursor: pointer;
+     color: #fff;
+     background: #2c73ad;
+     border-left: 1px solid white;
+ }
+
+ .searchbar-open {
+     width: 100%
+ }
+	
+	
+ /* When modal opens */
+body.modal-open {
+  overflow: hidden;
+}
+
+/* When modal closes */
+body {
+  overflow: auto;
+}
+        .modal-content {
+            border-radius: 0.5rem;
+        }
+        .modal-header {
+            border-bottom: 1px solid #e9ecef;
+        }
+        .modal-body {
+            padding: 2rem;
+        }
+        .modal-footer {
+            border-top: 1px solid #e9ecef;
+        }
+        @media (min-width: 576px) {
+            .modal-dialog {
+                max-width: 100%;
+            }
+        }
+        @media (min-width: 768px) {
+            .modal-dialog {
+                max-width: 100%;
+            }
+        }
+        @media (min-width: 992px) {
+            .modal-dialog {
+                max-width: 80%;
+            }
+        }
+        @media (min-width: 1200px) {
+            .modal-dialog {
+                max-width: 70%;
+            }
+        }
+
+		.modal {
+ overflow-y: auto;
+}
+
+.modal-open {
+ overflow: auto;
+}	
+        .form-group-inline {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .form-group-inline .btn {
+            margin-right: 10px;
+        }
+
+        .custom-control-label {
+            font-weight: bold;
+        }
+	
+			
+        body { font-family: Arial, sans-serif;   }
+        .caps-warning { color: red; display: none; font-size: 14px; margin-top: 5px; }
+/* Dark mode overrides */
+body.dark-mode {
+    background-color: #121212;
+    color: #e0e0e0;
+}
+
+body.dark-mode a {
+    color: #80bfff;
+}
+
+body.dark-mode .card {
+    background-color: #1e1e1e;
+    border-color: #333;
+}
+
+body.dark-mode .navbar {
+    background-color: #1a1a1a;
+}				
+	</style>
+
+	
+<script type='text/javascript'> $(document).ready(function(){
+ var submitIcon = $('.searchbar-icon');
+ var inputBox = $('.searchbar-input');
+ var searchbar = $('.searchbar');
+ var isOpen = false;
+ submitIcon.click(function(){
+ if(isOpen == false){
+ searchbar.addClass('searchbar-open');
+ inputBox.focus();
+ isOpen = true;
+ } else {
+ searchbar.removeClass('searchbar-open');
+ inputBox.focusout();
+ isOpen = false;
+ }
+ });
+ submitIcon.mouseup(function(){
+ return false;
+ });
+ searchbar.mouseup(function(){
+ return false;
+ });
+ $(document).mouseup(function(){
+ if(isOpen == true){
+ $('.searchbar-icon').css('display','block');
+ submitIcon.click();
+ }
+ });
+ });
+ function buttonUp(){
+ var inputVal = $('.searchbar-input').val();
+ inputVal = $.trim(inputVal).length;
+ if( inputVal !== 0){
+ $('.searchbar-icon').css('display','none');
+ } else {
+ $('.searchbar-input').val('');
+ $('.searchbar-icon').css('display','block');
+ }
+ }</script>	
+	
+
+</head>
+<body >
+   <script>
+    // tell the embed parent frame the height of the content
+    if (window.parent && window.parent.parent){
+      window.parent.parent.postMessage(["resultsFrame", {
+        height: document.body.getBoundingClientRect().height,
+        slug: "dk9xmLnv"
+      }], "*")
+    }
+
+    // always overwrite window.name, in case users try to set it manually
+    window.name = "result"
+  </script>
+
+   <!-- Modal -->
+    <!-- Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1" role="dialog" aria-labelledby="modalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="login100-form-title" style="background-image: url(/images3/computer101.jpg);" alt="Login">
+                        <span class="login100-form-title-1">
+                            <h2 class="font-weight-bold" style="text-shadow: 2px 2px 2px white;  color: #2854e0"> Login</h2>
+                        </span>
+                    </div>
+                </div>
+
+				 <form id='userForm3'   class="login100-form validate-form">
+					<div class="wrap-input100 validate-input m-b-26" data-validate="Username is required" style="border-top: 1px solid #006FC6; z-index:900; ">
+						<span class="label-input100"><h5 class="text-black">UserID</h5></span>
+						<input class="input100" type="text"  name="UserID"  required   placeholder="UserID"  aria-label='UserID'>
+						<span class="focus-input100" style="border-bottom: 1px solid #4ea74e; z-index:900; "></span>
+					</div>
+
+					<div class="wrap-input100 validate-input m-b-18" data-validate = "Password is required" style="border-top: 1px solid #006FC6; z-index:900; ">
+						<span class="label-input100"><h5 class="text-black">Password</h5></span>
+						<input class="input100" type="password" autocomplete="off" value="" placeholder="Password" id="password"  name="Password" aria-label='Password' required onMouseUp="Submit"/>
+							 <p class="caps-warning" id="capsWarning">⚠️ Caps Lock is ON!</p>
+						<span class="focus-input100" style="border-bottom: 1px solid #4ea74e; z-index:900; "></span>
+					</div>
+
+    <div class="row align-items-start">
+        <!-- Left Column: Login Button -->
+        <div class="col-auto">
+            					<div id="toggle">
+							<button class="btn btn-lg btn-primary"  id="actionButton" style=" border: 3px solid black; /* Black outline */">
+								<div id="responsewheel3" class="float-left"></div> Login
+							</button>
+   						 </div>
+        </div>
+
+        <!-- Right Column: Stacked Columns -->
+        <div class="col">
+            <div class="row">
+                <div class="col-12 p-3">			<div class="custom-control custom-checkbox d-block">
+			  <input 
+				type="checkbox" 
+				onchange="document.getElementById('password').type = this.checked ? 'text' : 'password'"
+				id="defaultInline2" />
+			  <label class="custom-control-label pt-2" for="defaultInline2"><b class="text-dark">Show Password</b></label>
+			</div></div>
+                <div class="col-12">			<div class="custom-control custom-checkbox d-block">
+			  <input type="checkbox" class="custom-control-input" id="customCheck2"  name="option1" >
+			  <label class="custom-control-label pt-2" for="customCheck2"><b class="text-dark">Go Directly To Secure Area</b></label>
+			</div></div>
+            </div>
+        </div>
+    </div>
+ 
+							
+ <style>
+.custom-control-label::before, 
+.custom-control-label::after {
+top: 1.0rem;
+width: 1.0rem;
+height: 1.0rem;
+}
+</style>
+
+									
+	
+
+				<div class="flex-sb-m w-full p-b-30">
+						<div class="contact100-form-checkbox">
+ 							 <div class="container">
+							<div id="countdown" style="color: red" ></div>
+					<div id='response3' style="color: red" > 
+    <div id="countdown" ></div></div><!-- Element to display the countdown -->
+
+									 
+    
+							</div>
+							
+							
+						</div>
+					</div>
+					
+ 
+					
+				</form>
+<div class="flex-sb-m w-full p-b-30" style="margin-top: -50px;">
+    <div class="d-flex justify-content-between w-100">
+        <div class="contact100-form-checkbox">
+            <a class="btn btn-lg btn-success" href="#" role="button" data-toggle="modal" data-target="#settings" aria-label='Forgot your UserID?' style=" border: 1px solid black; /* Black outline */">
+                <font color="#FFFFFF"><b >Forgot your UserID?</b></font>
+            </a>
+        </div>
+        <div class="contact100-form-checkbox">
+            <a class="btn btn-lg btn-success" href="#" role="button" data-toggle="modal" data-target="#settingspass" aria-label='Forgot your Password?' style=" border: 1px solid black; /* Black outline */">
+                <font color="#FFFFFF"><b>Forgot your Password?</b></font>
+            </a>
+        </div>
+    </div>
+</div>
+
+					
+	 
+	</div>	
+          </div>
+
+        </div>
+ 
+
+    <script>
+        function togglePasswordVisibility() {
+            const passwordField = document.getElementById('password');
+            const checkbox = document.getElementById('showPasswordCheckbox');
+            passwordField.type = checkbox.checked ? 'text' : 'password';
+        }
+    </script>
+
+
+    <!-- Modal forgot ID-->
+    <div class="modal fade" id="settings" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"  aria-hidden="true">
+	    <div class="vertical-alignment-helper">
+        <div class="modal-dialog vertical-align-center">
+      <div class="modal-dialog" role="document"  >
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close"  style="margin-left:-10px;"><span aria-hidden="true">&times;</span></button>
+            <h4 class="modal-title" id="myModalLabel">Forgot Your UserID?</h4>
+          </div>
+          <div class="modal-body">
+            <b class="font-weight-bold" style="color:#000">Enter your email address to have your UserID emailed to you.</b>
+			<center><b class="font-weight-bold" style="color:#000"><div id='response'></div></b></center>
+			
+<form id='userForm' >
+ 
+    <div style="border: 2px solid #006FC6; "><input class="input100"  type='text' name='email' required placeholder='Enter your Email'  aria-label='Enter your Email'/></div>
+   
+
+          </div>
+          <div class="modal-footer">
+            <div><input type='submit' value='Submit' type="button" class="btn btn-success"  /></div>
+          </div></form>
+        </div>
+      </div>
+    </div>
+      </div>
+    </div>
+	
+     <!-- Modalforgot password -->
+    <div class="modal fade" id="settingspass" tabindex="-1" role="dialog" aria-labelledby="myModalLabel2"  aria-hidden="true">
+	    <div class="vertical-alignment-helper">
+        <div class="modal-dialog vertical-align-center">
+      <div class="modal-dialog" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close" style="margin-left:-10px;"><span aria-hidden="true">&times;</span></button>
+            <h4 class="modal-title" id="myModalLabel2">Forgot Your Password?</h4>
+          </div>
+          <div class="modal-body">
+            <b class="font-weight-bold" style="color:#000">Enter your email address to reset your Password and have it emailed to you.</b>
+			<center><b class="font-weight-bold" style="color:#000"><div id='response2'></div></b></center>
+			
+<form id='userForm2'>
+ 
+    <div style="border: 2px solid #006FC6; "><input class="input100"  type='text' name='email'    required placeholder="Enter your Email" aria-label='Enter your Email'/></div>
+   
+
+          </div>
+          <div class="modal-footer">
+            <div><input type='submit' value='Submit' type="button" class="btn btn-success"  /></div>
+          </div></form>
+        </div>
+      </div>
+    </div>
+      </div>
+    </div>
+
+<!-- example 2 - using auto margins -->
+<nav class="navbar navbar-expand-md navbar-light  navbar-custom">
+	
+	<button class="navbar-toggler" type="button" data-toggle="collapse" data-target=".dual-collapse2" aria-label='Menu'>
+        <span class="navbar-toggler-icon"> </span>
+    </button>
+ <a class="navbar-brand d-md-none d-inline" href="/"><img width="200" src="/images3/New IFTA Logo trans V3.png" alt="IFTA Logo"></a>
+
+	
+	
+	<div class="navbar-brand d-md-none d-inline navbar-nav ">
+     <li class="nav-item dropdown"  >
+        <a class="nav-link dropdown-toggle" id="navbarDropdownMenuLink" data-toggle="dropdown" 
+          aria-haspopup="true" aria-expanded="false"><B>MENU</B></a>
+					<div class="dropdown-menu dropdown-primary" aria-labelledby="navbarDropdownMenuLink"  style="margin-left:  -65px;">
+
+
+					 <a class="dropdown-item" data-toggle="modal" data-target="#loginModal"><B>LOGIN</B></a>					 				     					  <a class="dropdown-item" href="/signup.php"><B>SUBSCRIBERS</B></a>					 	
+
+					</div>
+           </li> 
+      
+        </div>
+
+	
+    <div class="navbar-collapse collapse w-100 order-1 order-md-0 dual-collapse2">
+       
+    </div>
+	
+    <div class="navbar-collapse collapse  order-2 order-md-0 dual-collapse2 mx-auto " >
+          <ul class="navbar-nav  ">
+			  
+       
+										  <li class="nav-item">
+												<a class="nav-link"  style="width: 120px;"  href="/committee/">COMMITTEES</a> 
+										  </li>
+										  <li class="nav-item">
+												<a class="nav-link" style="width: 120px;" href="/manual2020.php">IFTA MANUALS</a>
+										  </li>
+								  <li class="nav-item">
+												<a class="nav-link" style="width: 120px;" href="/exempt/view/Viewexemptions.php">EXEMPTIONS</a>
+										  </li>
+										  <li class="nav-item">
+												<a class="nav-link"  style="width: 120px;" href="/taxmatrix4/">TAX RATES</a>
+										</li>
+        </ul>
+ 
+    </div>
+	
+    <div class="navbar-collapse collapse w-100 order-3 dual-collapse2" id="secondaryNav">
+        <div class="navbar-nav ml-auto">
+
+
+            <div class="nav-item">
+				 <form class="searchbar" method="get" action="/search/index.php"  class="zoom_searchform" > <input type="search" placeholder="Search here" name="zoom_query" maxlength="20" class="searchbar-input" onkeyup="buttonUp();" required alt='IFTA Search' aria-label='IFTA Search'> <input type="submit" class="searchbar-submit" value="GO" alt='IFTA Search' aria-label='IFTA Search'> <span class="searchbar-icon"><i class="fa fa-search" aria-hidden="true" alt='IFTA Search' aria-label='IFTA Search'></i></span> </form>
+            </div>
+			
+	 			
+		 
+ 
+			
+ <span class="d-none d-md-block d-lg-none d-xl-none">
+	<div class="nav-item dropdown" >
+        <a class="nav-link dropdown-toggle" id="navbarDropdownMenuLink1" data-toggle="dropdown"  aria-label='Menu2' alt='Menu'
+          aria-haspopup="true"  ><B>MENU</B></a>
+					<div class="dropdown-menu dropdown-primary" aria-labelledby="navbarDropdownMenuLink1" style="margin-left:  -85px;">
+
+
+					 <a class="dropdown-item" data-toggle="modal" data-target="#loginModal"><B>LOGIN</B></a>					 					 	
+					  <a class="dropdown-item" href="/signup.php"><B>SUBSCRIBERS</B></a>					 	
+
+					</div>
+           </div> </span>	
+			
+<span class="d-none d-lg-block d-xl-none">
+	 <div class="nav-item dropdown" style="margin-top: 5px;">
+        <a class="nav-link dropdown-toggle" id="navbarDropdownMenuLink2" data-toggle="dropdown"  aria-label='Menu' alt='Menu3'
+          aria-haspopup="true"  ><B>MENU</B></a>
+					<div class="dropdown-menu dropdown-primary" aria-labelledby="navbarDropdownMenuLink2" style="margin-left:  -85px;">
+
+
+					 <a class="dropdown-item" data-toggle="modal" data-target="#loginModal"><B>LOGIN</B></a>					 	
+					 	
+					  <a class="dropdown-item" href="/signup.php"><B>SUBSCRIBERS</B></a>					 	
+
+					</div>
+           </div> </span>	
+			
+<span class="d-none d-xl-block">
+	<div class="nav-item dropdown" style="margin-top: 5px;">
+        <a class="nav-link dropdown-toggle" id="navbarDropdownMenuLink3" data-toggle="dropdown"  aria-label='Menu' alt='Menu4'
+          aria-haspopup="true" ><B>MENU</B></a>
+					<div class="dropdown-menu dropdown-primary" aria-labelledby="navbarDropdownMenuLink3" style="margin-left:  -85px;">
+
+
+					 <a class="dropdown-item" data-toggle="modal" data-target="#loginModal"><B>LOGIN</B></a>					 					 	
+					  <a class="dropdown-item" href="/signup.php"><B>SUBSCRIBERS</B></a>					 	
+
+					</div>
+           </div></span>
+		 
+
+			
+			
+	
+	
+</nav>
+
+ <!-- 
+example 3 - Navbar with brand left, links on center and right that collapse into the vert mobile menu
+-->
+ 
+	
+	  <nav class="navbar navbar-light navbar-expand-md bg-light justify-content-md-center justify-content-start" style=" border-bottom:1px solid #000;  !important;" >
+
+    <div class="navbar-collapse collapse w-100   dual-collapse2">
+        <ul class="navbar-nav ml-auto text-left">
+            <li class="nav-item h-100 align-items-center mt-2">
+                <a class="nav-link" style="color: black  !important;" style="width: 120px;" href="/Aboutus.php">ABOUT US</a> 
+            </li>
+			
+            <li class="nav-item h-100 align-items-center mt-2">
+				
+           <a class="nav-link" style="color: black  !important;" style="width: 120px;" href="/ballots/">BALLOTS</a> 
+            </li>
+     
+            <li class="nav-item h-100 align-items-center mt-2">
+				<a class="nav-link" style="color: black  !important;" style="width: 120px;" href="/board/">BOARD OF TRUSTEES</a> 
+               
+            </li>
+        </ul>
+    </div>
+		  
+    <div class="mx-auto  order-0 order-md-1 position-relative">
+        <a class="nav-link navbar-brand mx-0 d-none d-md-inline" href="/">
+            <img src="/images3/New IFTA Logo trans V3.png" width="250"   alt="IFTA Logo">
+        </a>
+ 
+    </div>
+		  
+    <div class="navbar-collapse collapse w-100 dual-collapse2 order-2 order-md-2">
+        <ul class="navbar-nav mr-auto text-left">
+            <li class="nav-item h-100 align-items-center mt-2">
+				<a class="nav-link" style="color: black  !important;" href="/important-notices.php">IMPORTANT NOTICES</a> 
+               
+            </li>
+            <li class="nav-item h-100 align-items-center mt-2">
+				     
+                  <a class="nav-link" style="color: black  !important;" href="/Carriers/">CARRIER INFORMATION</a> 
+				
+            </li>
+            <li class="nav-item h-100 align-items-center mt-2">
+                <a class="nav-link" style="color: black  !important;" href="/IFTAevents/">IFTA EVENTS</a> 
+            </li>
+        </ul>
+       
+    </div>
+</nav>
+     <script>
+        const passwordInput = document.getElementById("password");
+        const capsWarning = document.getElementById("capsWarning");
+
+        passwordInput.addEventListener("keyup", (event) => {
+            if (event.getModifierState("CapsLock")) {
+                capsWarning.style.display = "block";
+            } else {
+                capsWarning.style.display = "none";
+            }
+        });
+    </script>
+
+
+</html> <b id="result"></b>
+	  <script  src="/scriptIE.js"></script>
+
+
+<div id="content">
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LCH7Q9K3K8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-LCH7Q9K3K8');
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>IFTA Tax Rates</title>
+
+<link href="https://fonts.googleapis.com/css?family=Poppins:300,400,600,700" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<link rel="stylesheet" href="/files/4.3.1/css/animate.min.css"/>
+
+<style type="text/css">
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: #f4f7fb;
+  font-family: 'Poppins', sans-serif;
+  color: #1f2937;
+}
+
+/* =========================================================
+   HERO
+========================================================= */
+#tax-hero {
+  position: relative;
+  min-height: 560px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(5,15,40,0.92) 0%,
+      rgba(5,15,40,0.82) 40%,
+      rgba(5,15,40,0.45) 65%,
+      rgba(5,15,40,0.15) 100%
+    ),
+    url("/images3/boot/tax-map.jpg") 52% center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+#tax-hero:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px);
+  background-size: 42px 42px;
+  opacity: .18;
+}
+
+#tax-hero:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      115deg,
+      transparent 0%,
+      transparent 35%,
+      rgba(255,255,255,0.04) 50%,
+      transparent 65%,
+      transparent 100%
+    );
+  animation: sweep 11s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes sweep {
+  0%   { transform: translateX(-30%); }
+  100% { transform: translateX(30%); }
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 700px;
+  padding: 90px 0 70px;
+  text-align: left;
+}
+
+.hero-kicker {
+  display: inline-block;
+  color: #c7ddff;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  padding: 8px 14px;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 999px;
+  background: rgba(255,255,255,.07);
+}
+
+.hero-title {
+  color: #ffffff;
+  font-size: 52px;
+  line-height: 1.05;
+  font-weight: 700;
+  margin: 0 0 16px;
+  text-shadow: 0 0 20px rgba(0,0,0,0.6);
+}
+
+.hero-subtitle {
+  color: rgba(255,255,255,.88);
+  font-size: 18px;
+  max-width: 760px;
+  margin: 0 0 28px;
+}
+
+.hero-updated {
+  color: rgba(255,255,255,.82);
+  font-size: 14px;
+  margin-top: 18px;
+}
+
+.hero-actions .btn {
+  border-radius: 999px;
+  padding: 11px 22px;
+  font-weight: 600;
+  margin: 6px 10px 6px 0;
+  transition: all 0.25s ease;
+}
+
+.hero-actions .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* =========================================================
+   STATS
+========================================================= */
+.stats-row {
+  margin-top: 18px;
+}
+
+.stat-box {
+  min-width: 165px;
+  margin: 8px;
+  padding: 18px 18px 16px;
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,.25);
+  background: rgba(0,0,0,.35);
+  box-shadow: 0 8px 24px rgba(0,0,0,.20);
+  backdrop-filter: blur(7px);
+  transition: all .25s ease;
+}
+
+.stat-box:hover {
+  transform: translateY(-4px);
+  background: rgba(0,0,0,.45);
+}
+
+.stat-box i {
+  display: block;
+  font-size: 20px;
+  margin-bottom: 10px;
+  color: #bfe6ff;
+}
+
+.stat-number {
+  display: block;
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.stat-label {
+  display: block;
+  color: rgba(255,255,255,.82);
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+/* =========================================================
+   MAIN SECTION
+========================================================= */
+.section-wrap {
+  margin-top: -48px;
+  position: relative;
+  z-index: 5;
+}
+
+.panel-card {
+  border: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 12px 35px rgba(17, 24, 39, .10);
+  height: 100%;
+}
+
+.panel-top {
+  min-height: 135px;
+  padding: 28px 24px;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+.panel-top:before {
+  content: "";
+  position: absolute;
+  right: -30px;
+  top: -30px;
+  width: 120px;
+  height: 120px;
+  background: rgba(255,255,255,.08);
+  border-radius: 50%;
+}
+
+.panel-blue {
+  background: linear-gradient(135deg, #2b6cb0 0%, #1d4f91 100%);
+}
+
+.panel-green {
+  background: linear-gradient(135deg, #1f9d73 0%, #157a58 100%);
+}
+
+.panel-purple {
+  background: linear-gradient(135deg, #6b46c1 0%, #553c9a 100%);
+}
+
+.panel-top h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.panel-top p {
+  margin: 8px 0 0;
+  color: rgba(255,255,255,.88);
+  font-size: 14px;
+}
+
+.panel-body {
+  padding: 24px;
+}
+
+.panel-body p {
+  margin-bottom: 14px;
+  color: #4b5563;
+  font-size: 15px;
+}
+
+.panel-body .btn {
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.info-pill {
+  display: inline-block;
+  padding: 6px 12px;
+  margin: 4px 6px 4px 0;
+  border-radius: 999px;
+  background: #eef4ff;
+  color: #214a88;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* =========================================================
+   REPORT CARDS
+========================================================= */
+.report-card {
+  display: flex;
+  flex-wrap: wrap;
+  overflow: hidden;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 10px 28px rgba(17,24,39,.08);
+  margin-bottom: 28px;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.report-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 34px rgba(17,24,39,.12);
+}
+
+.report-left {
+  flex: 0 0 30%;
+  min-height: 230px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(140,190,255,.15), transparent 22%),
+    linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+}
+
+/* subtle grid overlay */
+.report-left:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 30px 30px;
+  opacity: 0.28;
+}
+
+/* large icon */
+.report-left:before {
+  content: "\f201";
+  font-family: FontAwesome;
+  position: absolute;
+  font-size: 72px;
+  color: rgba(255,255,255,0.12);
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+
+/* decorative circles */
+.report-left .mini-orb,
+.report-left .mini-orb-2 {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+  z-index: 1;
+}
+
+.report-left .mini-orb {
+  width: 110px;
+  height: 110px;
+  top: -25px;
+  right: -25px;
+}
+
+.report-left .mini-orb-2 {
+  width: 70px;
+  height: 70px;
+  bottom: 18px;
+  left: 18px;
+}
+
+/* exchange report version */
+.report-left.exchange:before {
+  content: "\f0ec";
+}
+
+/* small glowing line */
+.report-left .mini-line {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: 28px;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(100,180,255,0), rgba(100,180,255,.9), rgba(255,190,120,.9), rgba(255,190,120,0));
+  z-index: 2;
+  box-shadow: 0 0 10px rgba(120,190,255,.4);
+}
+
+.report-right {
+  flex: 0 0 70%;
+  padding: 28px;
+}
+
+.report-right h3 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  position: relative;
+  padding-bottom: 10px;
+}
+
+.report-right h3:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 58px;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #2b6cb0 0%, #63b3ed 100%);
+}
+
+.report-right p {
+  color: #4b5563;
+  margin-bottom: 16px;
+}
+
+.form-control {
+  min-height: 46px;
+  border-radius: 12px;
+  border: 1px solid #d9e2f0;
+  box-shadow: none !important;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.form-control:focus {
+  border-color: #63b3ed;
+  box-shadow: 0 0 0 0.15rem rgba(99,179,237,.18) !important;
+}
+
+.btn-primary,
+.btn-success,
+.btn-info,
+.btn-outline-light {
+  border-radius: 999px;
+}
+
+.footer-space {
+  height: 30px;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+@media (max-width: 991px) {
+  #tax-hero {
+    min-height: auto;
+    background:
+      linear-gradient(
+        90deg,
+        rgba(5,15,40,0.92) 0%,
+        rgba(5,15,40,0.82) 45%,
+        rgba(5,15,40,0.55) 70%,
+        rgba(5,15,40,0.30) 100%
+      ),
+      url("/images3/boot/tax-map.jpg") 58% center;
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+
+  .hero-inner {
+    padding: 72px 0 60px;
+    max-width: 100%;
+  }
+
+  .hero-title {
+    font-size: 40px;
+  }
+
+  .section-wrap {
+    margin-top: -24px;
+  }
+
+  .report-left,
+  .report-right {
+    flex: 0 0 100%;
+  }
+
+  .report-left {
+    min-height: 160px;
+  }
+}
+
+@media (max-width: 767px) {
+  #tax-hero {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(5,15,40,0.88) 0%,
+        rgba(5,15,40,0.72) 45%,
+        rgba(5,15,40,0.45) 100%
+      ),
+      url("/images3/boot/tax-map.jpg") 60% center;
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+
+  .hero-title {
+    font-size: 32px;
+  }
+
+  .hero-subtitle {
+    font-size: 16px;
+    margin-bottom: 22px;
+  }
+
+  .stat-box {
+    min-width: 135px;
+    padding: 14px;
+  }
+
+  .panel-top h2 {
+    font-size: 21px;
+  }
+
+  .report-right {
+    padding: 22px;
+  }
+
+  .report-right h3 {
+    font-size: 24px;
+  }
+}
+	
+.stats-row {
+  margin-top: 25px;
+  gap: 18px;
+}
+
+.stat-box {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 14px;
+  padding: 16px 22px;
+  min-width: 180px;
+  text-align: center;
+  color: #fff;
+  backdrop-filter: blur(6px);
+  transition: all 0.2s ease;
+}
+
+.stat-box i {
+  display: block;
+  font-size: 18px;
+  margin-bottom: 6px;
+  color: #63b3ed;
+}
+
+.stat-number {
+  display: block;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.stat-label {
+  display: block;
+  font-size: 12px;
+  opacity: 0.85;
+  margin-top: 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.stat-box:hover {
+  transform: translateY(-3px);
+  background: rgba(255,255,255,0.12);
+  border-color: rgba(255,255,255,0.25);
+}
+</style>
+	
+	
+</head>
+
+<body>
+
+<section id="tax-hero">
+  <div class="container hero-inner text-center">
+
+
+    <h1 class="hero-title animate__animated animate__fadeInUp">
+      IFTA Tax Rate Matrix
+    </h1>
+
+    <p class="hero-subtitle animate__animated animate__fadeInUp">
+      Track current quarter fuel tax rates, view jurisdiction changes, and download finalized matrix files from one centralized reporting hub.
+    </p>
+
+    <div class="stats-row d-flex justify-content-center flex-wrap animate__animated animate__fadeInUp">
+      <div class="stat-box">
+        <i class="fa fa-calendar"></i>
+        <span class="stat-number">1Q2027</span>
+        <span class="stat-label">Current Quarter</span>
+      </div>
+
+      <div class="stat-box">
+<i class="fa fa-refresh" style="color:#63b3ed;"></i>
+        <span class="stat-number">5</span>
+        <span class="stat-label">Jurisdictions Updated</span>
+      </div>
+
+      <div class="stat-box">
+<i class="fa fa-exclamation-triangle" style="color:#16a34a;"></i>
+        <span  >2</span>
+        <span class="stat-label">Rate Changes</span>
+      </div>
+
+      <div class="stat-box">
+        <i class="fa fa-globe"></i>
+        <span class="stat-number">58</span>
+        <span class="stat-label">Jurisdictions Tracked</span>
+      </div>
+    </div>
+
+    <div class="hero-updated animate__animated animate__fadeInUp">
+      Last updated:
+      <strong>12/10/26</strong>
+              by <strong>MINNESOTA</strong>
+          </div>
+
+    <div class="hero-actions animate__animated animate__fadeInUp">
+      <a href="/taxmatrix4/Taxmatrix.php" class="btn btn-primary">View Matrix</a>
+      <a href="/taxmatrix4/TaxDownload.php" class="btn btn-outline-light">Download Files</a>
+    </div>
+  </div>
+</section>
+
+<div class="container section-wrap">
+  <div class="row">
+    <div class="col-lg-4 mb-4">
+      <div class="panel-card">
+        <div class="panel-top panel-blue">
+          <h2>Tax Rate Matrix</h2>
+          <p>All current IFTA fuel tax rates by quarter.</p>
+        </div>
+        <div class="panel-body">
+          <span class="info-pill">Quarter: 1Q2027</span>
+          <span class="info-pill">Days Remaining: 79</span>
+
+          <p class="mt-3">
+            <strong>5</strong> jurisdictions have updated their tax rates for this quarter.
+          </p>
+
+          <a href="/taxmatrix4/Taxmatrix.php" class="btn btn-primary">Open Matrix</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4 mb-4">
+      <div class="panel-card">
+        <div class="panel-top panel-green">
+          <h2>Tax Rate Changes</h2>
+          <p>Quarterly reported changes across jurisdictions.</p>
+        </div>
+        <div class="panel-body">
+          <span class="info-pill">Changed: 2</span>
+
+          <p class="mt-3">
+            This quarter, <strong>2</strong> jurisdictions reported fuel tax changes.
+          </p>
+
+          <p>
+            Last change: <strong></strong>
+                          by <strong>MINNESOTA</strong>
+                      </p>
+
+          <a href="/taxmatrix4/TaxChange.php" class="btn btn-success">View Changes</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4 mb-4">
+      <div class="panel-card">
+        <div class="panel-top panel-purple">
+          <h2>Tax Rate Downloads</h2>
+          <p>Final matrix files ready for download.</p>
+        </div>
+        <div class="panel-body">
+          <span class="info-pill">Archive Files</span>
+
+          <p class="mt-3">
+            Last posted:
+            <strong>
+              12/03/2026            </strong>
+          </p>
+
+          <a href="/taxmatrix4/TaxDownload.php" class="btn btn-info">View Downloads</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+<div class="report-card">
+  <div class="report-left exchange">
+    <span class="mini-orb"></span>
+    <span class="mini-orb-2"></span>
+    <span class="mini-line"></span>
+  </div>
+  <div class="report-right">
+    <h3>Single Jurisdiction Matrix With Exchange Rates</h3>
+    <p>
+      Run the same jurisdiction report with exchange rate data included.
+    </p>
+
+    <form method="POST" action="all-rates-with-xchange-rate.php" id="addToCart">
+      <div class="form-group">
+        <select name="jurisdiction" id="jurisdiction2" class="form-control" aria-label="Select a jurisdiction">
+          <option value="">Select Jurisdiction</option>
+          <option>Alabama</option>
+          <option>Alberta</option>
+          <option>Arizona</option>
+          <option>Arkansas</option>
+          <option>British Columbia</option>
+          <option>California</option>
+          <option>Colorado</option>
+          <option>Connecticut</option>
+          <option>Delaware</option>
+          <option>Florida</option>
+          <option>Georgia</option>
+          <option>Idaho</option>
+          <option>Illinois</option>
+          <option>Indiana</option>
+          <option>Iowa</option>
+          <option>Kansas</option>
+          <option>Kentucky</option>
+          <option>Louisiana</option>
+          <option>Maine</option>
+          <option>Manitoba</option>
+          <option>Maryland</option>
+          <option>Massachusetts</option>
+          <option>Michigan</option>
+          <option>Minnesota</option>
+          <option>Mississippi</option>
+          <option>Missouri</option>
+          <option>Montana</option>
+          <option>Nebraska</option>
+          <option>Nevada</option>
+          <option>New Brunswick</option>
+          <option>Newfoundland</option>
+          <option>New Hampshire</option>
+          <option>New Jersey</option>
+          <option>New Mexico</option>
+          <option>New York</option>
+          <option>North Carolina</option>
+          <option>North Dakota</option>
+          <option>Nova Scotia</option>
+          <option>Ohio</option>
+          <option>Oklahoma</option>
+          <option>Ontario</option>
+          <option>Oregon</option>
+          <option>Pennsylvania</option>
+          <option>Prince Edward Island</option>
+          <option>Quebec</option>
+          <option>Rhode Island</option>
+          <option>Saskatchewan</option>
+          <option>South Carolina</option>
+          <option>South Dakota</option>
+          <option>Tennessee</option>
+          <option>Texas</option>
+          <option>Utah</option>
+          <option>Vermont</option>
+          <option>Virginia</option>
+          <option>Washington</option>
+          <option>West Virginia</option>
+          <option>Wisconsin</option>
+          <option>Wyoming</option>
+        </select>
+      </div>
+
+      <div class="form-group mb-0">
+        <button type="submit" id="submit2" class="btn btn-primary" disabled>View Report</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+  <div class="footer-space"></div>
+</div>
+
+<script>
+document.querySelectorAll('.stat-number').forEach(function(el) {
+  let raw = el.innerText.trim();
+  let value = parseInt(raw, 10);
+
+  if (!isNaN(value) && raw.indexOf('Q') === -1) {
+    let start = 0;
+    let interval = setInterval(function() {
+      start++;
+      el.innerText = start;
+      if (start >= value) {
+        clearInterval(interval);
+      }
+    }, 18);
+  }
+});
+
+var jurisdiction = document.getElementById('jurisdiction');
+var submit = document.getElementById('submit');
+if (jurisdiction && submit) {
+  jurisdiction.addEventListener('change', function() {
+    submit.disabled = (this.value === "");
+  });
+}
+
+var jurisdiction2 = document.getElementById('jurisdiction2');
+var submit2 = document.getElementById('submit2');
+if (jurisdiction2 && submit2) {
+  jurisdiction2.addEventListener('change', function() {
+    submit2.disabled = (this.value === "");
+  });
+}
+</script>
+
+</body>
+</html>
+</div>
+
+	
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="twitter:card" content="summary" ></meta>
+    <!-- Bootstrap CSS -->
+ 
+   <script src="https://www.iftach.org/files/4.3.1/js/bootstrap.min.js"></script>
+   <link rel="stylesheet" href="/files/css/footer.css" /> 
+    
+  </head>
+  <body>
+  
+  </body>
+</html>
+ 
+<!-- Footer -->
+ 
+
+<!-- Footer -->
+		<footer class="pt-5 pb-4" id="contact">
+			<div class="container">
+				<div class="row">
+					<div class="col-lg-3 col-md-6 col-sm-6 mt-2 mb-4">
+						<h3 class="mb-4 font-weight-bold"> Company</h3>
+
+						<ul class="f-address">
+							<li>
+								<div class="row">
+									<div class="col-1"><i class="fas fa-map-marker"></i></div>
+									<div class="col-10">
+										<h6 class="font-weight-bold mb-0">Address:</h6>
+										<p>PO Box 24195 <BR>Tempe AZ 85285</p>
+										
+									</div>
+								</div>
+							</li>
+		
+							
+							<li>
+								<div class="row">
+									<div class="col-1"><i class="fas fa-phone-volume"></i></div>
+									<div class="col-10">
+										<h6 class="font-weight-bold mb-0">  (833) IFTANOW<BR>(833) 438-2669  </h6>
+										<p></p>
+									</div>
+								</div>
+							</li>
+						</ul>
+					</div>
+
+				
+					<div class="col-lg-3 col-md-6 col-sm-6 mt-2 mb-4">
+						<h5 class="mb-4 font-weight-bold">Quick Links</h5>
+						<div class="recent-post">
+						
+						
+						<p class="mb-4 font-weight-bold"><a href="https://www.iftach.org/Carriers/"><b style="
+font-weight: bold; color:#2f9af2" >Help</b></a>  </p>
+						 <p class="mb-4 font-weight-bold"><a href="https://www.iftach.org/privacy.php"><b style="
+font-weight: bold;  color:#2f9af2">Privacy Policy</b></a> </p>
+
+						<p class="mb-4 font-weight-bold"><a href="https://www.iftach.org/sitemap/"><b style="
+font-weight: bold;  color:#2f9af2">Sitemap</b></a>  </p>
+						<p class="mb-4 font-weight-bold"><a href="https://www.iftach.org/suggestions/"><b style="
+font-weight: bold;  color:#2f9af2">Suggestions</b></a> </p>
+							
+						<p class="mb-4 font-weight-bold"><a href="https://www.iftach.org/terms.php"><b style="
+font-weight: bold;  color:#2f9af2">Terms of Service</b></a> </p>
+						
+						</div>
+					</div>
+					<div class="col-lg-3 col-md-6 col-sm-6 mt-2 mb-4">
+						<h5 class="mb-4 font-weight-bold">Search</h5>
+						
+						<div class="input-group">
+							
+							<table border="0"  cellSpacing=0 cellPadding=0><tr>
+								
+ <form method="get" action="/search" class="zoom_searchform">
+<div class="input-group md-form form-sm form-2 pl-0">
+  <input class="form-control my-0 py-1 red-border text-white" type="text" name="zoom_query" placeholder="Search" aria-label="Search">
+  <div class="input-group-append">
+    <button class="input-group-text blue lighten-1" id="basic-text1" alt="IFTA Search" aria-label='IFTA Search'><i class="fas fa-search text-grey" alt="IFTA Search"
+        aria-hidden="true"></i></button>
+  </div>
+</div>
+</form>	</td></tr></table>
+						
+						   
+ 
+						
+ <div class="social-pet mt-4">
+							<a href="https://twitter.com/ifta_inc"  target="_blank" ><img width="54" src="https://www.iftach.org/images3/twitter.png" alt="IFTA Twitter"></a><a  target="_blank" href="https://www.facebook.com/IFTAInc/"><img width="50" src="https://www.iftach.org/images3/fb.png" alt="IFTA Facebook"></a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</footer>
+		<!-- Copyright -->
+ 
+			
+		<section class="copyright">
+			<div class="container">
+				<div class="row">
+					<div class="col-md-12 ">
+						<div class="text-center text-white">
+							  &copy; Copyright 2026  IFTA, Inc. All Rights Reserved 
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+		
+<script>
+  // Run when page loads
+  document.addEventListener("DOMContentLoaded", function() {
+    const toggle = document.getElementById('darkModeToggle');
+    const body = document.body;
+
+    // Load saved mode from localStorage
+    if (localStorage.getItem('darkMode') === 'enabled') {
+      body.classList.add('dark-mode');
+    }
+
+    toggle.addEventListener('click', function() {
+      body.classList.toggle('dark-mode');
+
+      // Save state to localStorage
+      if (body.classList.contains('dark-mode')) {
+        localStorage.setItem('darkMode', 'enabled');
+      } else {
+        localStorage.setItem('darkMode', 'disabled');
+      }
+    });
+  });
+</script>
+
+ 

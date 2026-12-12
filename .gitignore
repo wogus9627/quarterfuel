@@ -1,0 +1,3 @@
+tests/artifacts/
+*.log
+.DS_Store

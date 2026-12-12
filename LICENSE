@@ -1,0 +1,14 @@
+Copyright (c) 2026. All rights reserved.
+
+The source code in this repository is published so that visitors can see how the
+calculator works and so that the site can be served as static files from GitHub Pages.
+
+Permission is granted to read, fork and run this code for personal evaluation.
+Redistribution, resale, or publication of this code or of a derivative product under
+the QuarterFuel name, or with the QuarterFuel brand assets, is not permitted without
+written permission.
+
+The tax rates bundled in data/ are published by IFTA, Inc. and are reproduced here as
+public reference data; they remain the property of IFTA, Inc.
+
+This software is provided "as is", without warranty of any kind. It is not tax advice.

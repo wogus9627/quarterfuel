@@ -1,0 +1,161 @@
+Sample ELD export
+Report: IFTA distance by jurisdiction (sample data, not a real carrier)
+Period: 2026-10-01 to 2026-12-10
+Unit,Vehicle,Date,Jurisdiction,Distance (mi)
+101,Truck 101,2026-10-01,Virginia,30
+317,Truck 317,2026-10-01,Georgia,532
+101,Truck 101,2026-10-02,New Mexico,302
+317,Truck 317,2026-10-03,California,161
+317,Truck 317,2026-10-03,Arkansas,184
+317,Truck 317,2026-10-04,West Virginia,112
+204,Truck 204,2026-10-05,Tennessee,766
+317,Truck 317,2026-10-05,Oklahoma,35
+204,Truck 204,2026-10-06,South Carolina,181
+204,Truck 204,2026-10-07,Texas,1034
+317,Truck 317,2026-10-07,West Virginia,213
+317,Truck 317,2026-10-08,California,228
+317,Truck 317,2026-10-08,Pennsylvania,408
+317,Truck 317,2026-10-08,Florida,96
+317,Truck 317,2026-10-08,North Carolina,586
+317,Truck 317,2026-10-09,New Mexico,1022
+317,Truck 317,2026-10-10,New York,74
+101,Truck 101,2026-10-11,Missouri,400
+101,Truck 101,2026-10-11,Missouri,404
+204,Truck 204,2026-10-11,New Jersey,71
+101,Truck 101,2026-10-12,Tennessee,546
+101,Truck 101,2026-10-12,North Carolina,365
+204,Truck 204,2026-10-12,Pennsylvania,279
+101,Truck 101,2026-10-13,Texas,279
+101,Truck 101,2026-10-13,Oklahoma,238
+101,Truck 101,2026-10-13,Tennessee,676
+317,Truck 317,2026-10-13,New Mexico,162
+101,Truck 101,2026-10-14,Virginia,875
+101,Truck 101,2026-10-14,West Virginia,45
+317,Truck 317,2026-10-16,Florida,519
+101,Truck 101,2026-10-17,Arizona,126
+101,Truck 101,2026-10-17,South Carolina,292
+204,Truck 204,2026-10-17,New Mexico,472
+101,Truck 101,2026-10-18,Ohio,116
+317,Truck 317,2026-10-18,Georgia,199
+204,Truck 204,2026-10-20,North Carolina,392
+317,Truck 317,2026-10-20,Virginia,585
+101,Truck 101,2026-10-21,Texas,1740
+204,Truck 204,2026-10-21,Ohio,111
+317,Truck 317,2026-10-22,Texas,1853
+317,Truck 317,2026-10-22,Ohio,267
+101,Truck 101,2026-10-23,Tennessee,389
+101,Truck 101,2026-10-23,South Carolina,271
+204,Truck 204,2026-10-24,Kentucky,147
+317,Truck 317,2026-10-24,Indiana,411
+317,Truck 317,2026-10-25,South Carolina,315
+101,Truck 101,2026-10-26,Illinois,497
+317,Truck 317,2026-10-26,Georgia,325
+101,Truck 101,2026-10-27,Illinois,256
+101,Truck 101,2026-10-27,New York,102
+204,Truck 204,2026-10-28,West Virginia,321
+101,Truck 101,2026-10-29,Florida,297
+204,Truck 204,2026-10-29,New Mexico,131
+204,Truck 204,2026-10-29,Kentucky,632
+317,Truck 317,2026-10-29,Kentucky,57
+101,Truck 101,2026-10-30,California,89
+204,Truck 204,2026-10-30,Maryland,205
+101,Truck 101,2026-10-31,Virginia,304
+204,Truck 204,2026-10-31,New Mexico,918
+317,Truck 317,2026-10-31,Missouri,94
+101,Truck 101,2026-11-01,Ohio,365
+204,Truck 204,2026-11-01,Arizona,78
+204,Truck 204,2026-11-01,Oklahoma,697
+204,Truck 204,2026-11-01,Tennessee,46
+204,Truck 204,2026-11-01,Tennessee,587
+204,Truck 204,2026-11-01,New York,128
+317,Truck 317,2026-11-01,Virginia,282
+204,Truck 204,2026-11-02,Indiana,433
+317,Truck 317,2026-11-02,Virginia,55
+317,Truck 317,2026-11-02,New Jersey,226
+101,Truck 101,2026-11-03,West Virginia,380
+101,Truck 101,2026-11-03,Pennsylvania,886
+204,Truck 204,2026-11-03,Arkansas,271
+204,Truck 204,2026-11-03,Pennsylvania,462
+317,Truck 317,2026-11-03,Arkansas,680
+101,Truck 101,2026-11-04,Arkansas,119
+101,Truck 101,2026-11-04,Georgia,778
+204,Truck 204,2026-11-04,Arizona,542
+317,Truck 317,2026-11-04,Ohio,586
+101,Truck 101,2026-11-05,Georgia,565
+101,Truck 101,2026-11-06,Texas,2252
+204,Truck 204,2026-11-06,Georgia,617
+101,Truck 101,2026-11-07,Oklahoma,809
+204,Truck 204,2026-11-07,Illinois,390
+204,Truck 204,2026-11-08,California,176
+317,Truck 317,2026-11-08,Oklahoma,645
+317,Truck 317,2026-11-08,Tennessee,53
+317,Truck 317,2026-11-08,Missouri,605
+204,Truck 204,2026-11-09,Texas,394
+204,Truck 204,2026-11-09,Virginia,595
+317,Truck 317,2026-11-09,Arizona,266
+204,Truck 204,2026-11-10,California,266
+101,Truck 101,2026-11-11,Maryland,235
+204,Truck 204,2026-11-11,West Virginia,49
+204,Truck 204,2026-11-11,Indiana,148
+204,Truck 204,2026-11-11,Florida,657
+204,Truck 204,2026-11-11,Delaware,106
+317,Truck 317,2026-11-11,South Carolina,114
+317,Truck 317,2026-11-11,New York,230
+101,Truck 101,2026-11-12,Arkansas,86
+101,Truck 101,2026-11-12,New Jersey,165
+101,Truck 101,2026-11-13,Kentucky,107
+101,Truck 101,2026-11-13,New York,298
+317,Truck 317,2026-11-14,Oklahoma,225
+101,Truck 101,2026-11-15,Ohio,636
+204,Truck 204,2026-11-15,Oklahoma,264
+101,Truck 101,2026-11-16,Arizona,589
+101,Truck 101,2026-11-16,Missouri,112
+204,Truck 204,2026-11-16,Virginia,64
+204,Truck 204,2026-11-16,Ohio,201
+317,Truck 317,2026-11-16,Pennsylvania,424
+101,Truck 101,2026-11-17,Florida,508
+317,Truck 317,2026-11-17,Texas,461
+101,Truck 101,2026-11-18,Kentucky,790
+204,Truck 204,2026-11-18,South Carolina,307
+101,Truck 101,2026-11-19,New Jersey,132
+101,Truck 101,2026-11-19,Delaware,121
+204,Truck 204,2026-11-19,Ohio,658
+204,Truck 204,2026-11-20,Missouri,541
+317,Truck 317,2026-11-20,Illinois,183
+101,Truck 101,2026-11-21,Indiana,354
+204,Truck 204,2026-11-21,New York,218
+317,Truck 317,2026-11-21,North Carolina,180
+317,Truck 317,2026-11-21,Maryland,180
+101,Truck 101,2026-11-22,Pennsylvania,159
+101,Truck 101,2026-11-23,Indiana,315
+204,Truck 204,2026-11-23,Oklahoma,69
+101,Truck 101,2026-11-24,Pennsylvania,46
+204,Truck 204,2026-11-24,New Jersey,186
+101,Truck 101,2026-11-25,Arkansas,928
+317,Truck 317,2026-11-25,Kentucky,627
+101,Truck 101,2026-11-29,California,420
+204,Truck 204,2026-11-29,Georgia,455
+204,Truck 204,2026-11-29,North Carolina,479
+317,Truck 317,2026-11-29,Texas,946
+317,Truck 317,2026-11-29,Indiana,99
+204,Truck 204,2026-12-01,Missouri,254
+204,Truck 204,2026-12-01,Georgia,129
+317,Truck 317,2026-12-01,New Mexico,153
+101,Truck 101,2026-12-02,New Mexico,1364
+101,Truck 101,2026-12-02,Georgia,40
+317,Truck 317,2026-12-02,Tennessee,626
+204,Truck 204,2026-12-03,Arkansas,295
+204,Truck 204,2026-12-03,Florida,43
+101,Truck 101,2026-12-05,Oklahoma,138
+101,Truck 101,2026-12-05,North Carolina,235
+204,Truck 204,2026-12-05,Texas,2281
+101,Truck 101,2026-12-06,North Carolina,403
+317,Truck 317,2026-12-06,Arizona,279
+317,Truck 317,2026-12-06,Tennessee,551
+204,Truck 204,2026-12-07,Virginia,390
+317,Truck 317,2026-12-07,Illinois,391
+317,Truck 317,2026-12-07,Delaware,93
+204,Truck 204,2026-12-08,Arkansas,417
+101,Truck 101,2026-12-09,New Mexico,86
+204,Truck 204,2026-12-09,Pennsylvania,206
+204,Truck 204,2026-12-09,Illinois,263
