@@ -53,7 +53,9 @@ git remote add origin https://github.com/<user>/quarterfuel.git
 git push -u origin main
 ```
 
-Then **Settings → Pages → Source: Deploy from a branch → main / (root)**. The site appears at
+Then **Settings → Pages → Source: Deploy from a branch → main / (root)**. (If git-over-HTTPS
+auth is not available in your environment, `GITHUB_PAT=… python3 tools/deploy_github.py <owner>/<repo>`
+publishes the folder and turns Pages on through the GitHub API instead.) The site appears at
 `https://<user>.github.io/quarterfuel/` within a minute. `.nojekyll` is included so the
 `data/` and `samples/` folders are served as-is.
 

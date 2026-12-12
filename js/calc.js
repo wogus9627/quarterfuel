@@ -100,6 +100,15 @@
       return { lines, totals, mpg, totalMiles, totalGallons, checks, warnings: [], empty: true };
     }
 
+    if (totalGallons === 0) {
+      push("bad", "No gallons entered — fleet MPG cannot be calculated",
+        "Taxable gallons are distance ÷ MPG, so without the quarter's fuel purchases every line is zero. Import the fuel-card statement or type the gallons you bought.", "");
+    }
+    if (totalMiles === 0) {
+      push("bad", "No miles entered",
+        "Import the ELD mileage report or type the miles driven in each jurisdiction.", "");
+    }
+
     // 1. row accounting
     let exRows = 0, usedRows = 0, fileRows = 0, fileCount = 0;
     ["eld", "fuel"].forEach((k) => {

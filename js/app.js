@@ -678,7 +678,10 @@
     });
 
     // manual table
-    $("#manualBody").addEventListener("change", (e) => onManualEdit(e, true));
+    $("#manualBody").addEventListener("change", (e) => {
+      if (e.target.classList.contains("row-state")) onStateChange(e);
+      else onManualEdit(e, false);
+    });
     $("#manualBody").addEventListener("input", U.debounce((e) => onManualEdit(e, false), 420));
     $("#manualBody").addEventListener("click", (e) => {
       const btn = e.target.closest(".row-del");
@@ -803,12 +806,28 @@
     S.fleet.manual[field][code] = Math.round(((S.fleet.manual[field][code] || 0) + delta) * 100) / 100;
     persistSoon();
     renderResults();
-    if (full) renderManual();
-    else {
-      const agg2 = QF.calc.aggregate(S.fleet);
-      $("#manualMiles").textContent = U.num(Object.values(agg2.miles).reduce((a, b) => a + b, 0), 0);
-      $("#manualGallons").textContent = U.num(Object.values(agg2.gallons).reduce((a, b) => a + b, 0), 2);
-    }
+    const agg2 = QF.calc.aggregate(S.fleet);
+    $("#manualMiles").textContent = U.num(Object.values(agg2.miles).reduce((a, b) => a + b, 0), 0);
+    $("#manualGallons").textContent = U.num(Object.values(agg2.gallons).reduce((a, b) => a + b, 0), 2);
+  }
+
+  function onStateChange(e) {
+    const tr = e.target.closest("tr");
+    if (!tr) return;
+    const from = tr.dataset.code;
+    const to = e.target.value;
+    if (!to || to === from) return;
+    const agg = QF.calc.aggregate(S.fleet);
+    const m = agg.miles[from] || 0;
+    const g = agg.gallons[from] || 0;
+    const mm = S.fleet.manual.miles, mg = S.fleet.manual.gallons;
+    mm[from] = (mm[from] || 0) - m;
+    mg[from] = (mg[from] || 0) - g;
+    mm[to] = (mm[to] || 0) + m;
+    mg[to] = (mg[to] || 0) + g;
+    [mm, mg].forEach((o) => Object.keys(o).forEach((k) => { if (!o[k]) delete o[k]; }));
+    persist();
+    renderAll();
   }
 
   /* ------------------------------------------------------------- boot */
