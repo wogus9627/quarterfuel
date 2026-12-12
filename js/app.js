@@ -155,7 +155,7 @@
     $("#ratePolicy").value = S.policy;
     const chipSub = $("#rateChipSub");
     const retrieved = QF.rates.retrieved ? new Date(QF.rates.retrieved) : null;
-    chipSub.innerHTML = QF.rates.publisher + " · " + (retrieved ? "retrieved " + QF.rates.fmtDate(retrieved) : "bundled") + " · <a href='#rates'>view all rates</a>";
+    chipSub.innerHTML = QF.rates.publisher + (retrieved ? " · retrieved " + QF.rates.fmtDate(retrieved) : " · bundled");
     $("#rateChipTitle").textContent = q ? q.label + " official matrix" : "Official matrix";
 
     recompute();

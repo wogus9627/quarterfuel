@@ -78,6 +78,25 @@ with sync_playwright() as p:
     page.screenshot(path=os.path.join(OUT, "01-desktop-sample.png"), full_page=True)
     page.screenshot(path=os.path.join(OUT, "02-workbench.png"), clip={"x": 0, "y": 380, "width": 1440, "height": 1500})
 
+    # ---- quarter / fuel switching
+    page.select_option("#quarterSelect", "3Q2026")
+    page.wait_for_timeout(500)
+    q3net = page.inner_text("#statNet")
+    step("quarter switch recalculates with that quarter's rates", q3net != net and q3net.startswith("$"), f"4Q={net} 3Q={q3net}")
+    page.select_option("#fuelSelect", "gasoline")
+    page.wait_for_timeout(500)
+    step("fuel switch explains the missing gallons", "gasoline" in page.inner_text("#warnList").lower())
+    page.select_option("#fuelSelect", "diesel")
+    page.select_option("#quarterSelect", "4Q2026")
+    page.wait_for_timeout(600)
+
+    # ---- manual add a jurisdiction
+    before_rows = page.locator("#manualBody tr").count()
+    page.click("#btnAddState")
+    page.wait_for_timeout(400)
+    step("add jurisdiction adds a line", page.locator("#manualBody tr").count() == before_rows + 1,
+         f"{before_rows} -> {page.locator('#manualBody tr').count()}")
+
     # ---- pro modal (free)
     page.click("#btnExportCsv")
     page.wait_for_timeout(400)

@@ -36,7 +36,7 @@ with sync_playwright() as p:
 
     page.click("#btnSample")
     page.wait_for_selector("#resultsFilled:not(.hidden)")
-    page.wait_for_timeout(900)
+    page.wait_for_timeout(4200)
     page.screenshot(path=os.path.join(OUT, "shot-workbench-free.png"), clip={"x": 0, "y": 150, "width": 1440, "height": 1750})
 
     # pro view for the polished shots (mock licence)

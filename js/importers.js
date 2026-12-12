@@ -212,6 +212,15 @@
 
       // ---- fuel card rows
       let gallons = U.parseNum(row[mapping.gallons]);
+      const g = gallons === null ? 0 : gallons;
+
+      // Classify before looking at quantity: a $15 scale fee has no gallons but still
+      // has to appear in the audit trail.
+      if (productClass === "def") { excl("def", "DEF (diesel exhaust fluid)", "info", row, { gallons: g, amount: amountVal || 0 }); return; }
+      if (productClass === "reefer") { excl("reefer", "Reefer / APU fuel (not propulsive)", "info", row, { gallons: g, amount: amountVal || 0 }); return; }
+      if (productClass === "dyed") { excl("dyed", "Dyed / off-road diesel (not tax-paid)", "warn", row, { gallons: g, amount: amountVal || 0 }); return; }
+      if (productClass === "nonfuel") { excl("nonfuel", "Non-fuel purchases (scale, cash advance, shop, fees…)", "info", row, { gallons: 0, amount: amountVal || 0 }); return; }
+
       if (gallons === null) {
         excl("nogallons", "Rows with no readable gallons", "warn", row, { amount: amountVal || 0 });
         return;
@@ -222,10 +231,6 @@
       }
       if (gallons === 0) return;
 
-      if (productClass === "def") { excl("def", "DEF (diesel exhaust fluid)", "info", row, { gallons, amount: amountVal || 0 }); return; }
-      if (productClass === "reefer") { excl("reefer", "Reefer / APU fuel (not propulsive)", "info", row, { gallons, amount: amountVal || 0 }); return; }
-      if (productClass === "dyed") { excl("dyed", "Dyed / off-road diesel (not tax-paid)", "warn", row, { gallons, amount: amountVal || 0 }); return; }
-      if (productClass === "nonfuel") { excl("nonfuel", "Non-fuel purchases (scale, cash advance, shop, fees…)", "info", row, { gallons: 0, amount: amountVal || 0 }); return; }
       if (productClass === "unknown") {
         excl("unknownproduct:" + key(productRaw), "Unclassified product: " + (String(productRaw).trim() || "(blank)"), "warn", row, { gallons, amount: amountVal || 0 });
         return;
@@ -261,7 +266,7 @@
     if (duplicates.count) {
       warn("dupes", duplicates.count + " identical fuel line(s) found", duplicates.gallons.toFixed(2) + " gallons appear twice with the same date, truck and state. They are included — check for a double swipe.", "warn");
     }
-    if (missingProduct) {
+    if (ctx.kind === "fuel" && missingProduct) {
       warn("noproduct", "No product column found", "Every row was treated as " + ctx.fuel + ". If the file mixes DEF, reefer or non-fuel purchases, add the product column in the mapping.", "warn");
     }
     if (noDate) {
