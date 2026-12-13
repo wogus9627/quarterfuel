@@ -72,12 +72,13 @@ it in the Cloudflare Pages dashboard, then point DNS. Update the `og:image`/cano
 
 ## Turn on payments (one-time setup)
 
-1. Create a Gumroad product (e.g. **QuarterFuel Pro**). Two options in one product or two
-   products: **$39 / year** and **$49** founding lifetime.
+1. Create a Gumroad product (e.g. **QuarterFuel Pro**) with three versions, cheapest first
+   (**$9** one quarter, **$19** / year, **$29** lifetime). Gumroad preselects the first version.
 2. In the product settings enable **"Generate a unique license key per sale"** (`license_key`
    must be on — the verify endpoint returns 404 for products without it).
 3. Copy the product id from the product URL (`gumroad.com/l/<product-id>`) into
-   `config.js → gumroad.productId`, and the two checkout URLs into `annualUrl` / `lifetimeUrl`.
+   `config.js → gumroad.productId`, and the checkout URLs into `quarterUrl` / `annualUrl` /
+   `lifetimeUrl` (each one carries the Gumroad version id).
 4. Redeploy. The purchase modal then shows a live "Buy on Gumroad" button, and buyers paste
    their key once; `api.gumroad.com/v2/licenses/verify` is called from their browser
    (CORS is open on that endpoint), and the result is cached in `localStorage`.
@@ -93,7 +94,7 @@ License handling details:
 ### Pricing in the page
 
 `config.js → prices` feeds the modal; the static copy in `index.html` (`#pricing`, hero,
-FAQ) also mentions $39/$49 — keep them in sync if you change the numbers.
+FAQ) also mentions $9/$19/$29 — keep them in sync if you change the numbers.
 
 ## Quarterly rate updates
 

@@ -18,10 +18,12 @@ spreadsheet, no upload.
 
 | Plan | Price | Notes |
 |---|---|---|
-| Pro annual | **$39 / year** | every truck, every quarter, no per-return fee |
-| Founding lifetime | **$49 once** | for the first cohort; all future quarters' rates included |
+| 1-Quarter pass | **$9** | one quarter's filing — no subscription |
+| Annual | **$19 / year** | every truck, every quarter, no per-return fee |
+| Lifetime | **$29 once** | all future quarters' rates included |
 
-Gumroad: one product with two variants (or two products). Enable *license keys* on both.
+Gumroad: one product with three versions, **cheapest first** (the first version is preselected).
+Enable *license keys* on the product.
 
 ---
 
@@ -54,11 +56,11 @@ QuarterFuel does that reconciliation in your browser:
 Rates come from IFTA, Inc.'s official quarterly tax matrix, bundled into the app and stamped
 with the retrieval date. No scraping, no third-party API, no rate you have to type in.
 
-### Why it is a one-time-ish price
+### Why it is priced this low
 
-The alternatives charge per quarter ($19–$25) or per month. QuarterFuel is $39 a year for
-every truck you run, or $49 once during the founding period. There is no account to create and
-no server holding your fuel-card statement.
+The alternatives charge per quarter ($19–$25) or per month. QuarterFuel is $9 for one quarter,
+$19 a year for every truck you run, or $29 once. There is no account to create and no server
+holding your fuel-card statement.
 
 ### What you get
 
@@ -91,7 +93,7 @@ you file — every figure is shown with its arithmetic so you can.
 - Filing CSV + print-ready PDF workpaper
 - Official IFTA, Inc. rates bundled, updated each quarter
 - Nothing uploaded, no account, works offline
-- $39/year or $49 lifetime — every truck, every quarter
+- $9 for one quarter, $19/year, or $29 lifetime — every truck, every quarter
 
 ---
 

@@ -310,7 +310,7 @@
           <svg class="lock-ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
           <span id="lockText">Free plan shows your top 3 jurisdictions. Pro unlocks every line, per-truck detail and export.</span>
           <span class="spacer"></span>
-          <button class="btn btn-sm btn-primary" id="lockUpgrade">Unlock all lines — $39/yr</button>
+          <button class="btn btn-sm btn-primary" id="lockUpgrade">Unlock all lines — from $9</button>
         </div>
         <div class="action-row">
           <button class="btn" id="btnExportCsv">
@@ -409,7 +409,7 @@
     <div class="section-head">
       <div class="eyebrow">Pricing</div>
       <h2>Half the price of the per-quarter tools.</h2>
-      <p>An IFTA filing service charges $19–$25 <em>every quarter</em> — $76 to $100 a year. QuarterFuel is $39 for the whole year: every truck, no per-return fee, no account.</p>
+      <p>An IFTA filing service charges $19–$25 <em>every quarter</em> — $76 to $100 a year. QuarterFuel is $9 for a single quarter, $19 for the whole year, or $29 once for good: every truck, no per-return fee, no account.</p>
     </div>
     <div class="price-grid">
       <div class="price-card">
@@ -429,8 +429,8 @@
       <div class="price-card pro">
         <span class="tag-top">Pro</span>
         <h3>QuarterFuel Pro</h3>
-        <div class="amount">$39<small> / year</small></div>
-        <div class="note">Or $49 once as a founding member — all future quarters included, nothing renews.</div>
+        <div class="amount">$9<small> / quarter</small></div>
+        <div class="note">Or $19 a year, or $29 once for good — all future quarters included, nothing renews.</div>
         <ul>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> Every jurisdiction, every line item</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> Unlimited trucks + per-truck breakdown</li>
@@ -547,20 +547,25 @@
     </div>
     <div class="modal-body">
       <div class="plan-pick" id="planPick">
-        <button class="plan sel" data-plan="annual">
+        <button class="plan sel" data-plan="quarter">
+          <div class="p-name">One quarter</div>
+          <div class="p-price">$9</div>
+          <div class="p-note">one quarter's filing · no subscription</div>
+        </button>
+        <button class="plan" data-plan="annual">
           <div class="p-name">Annual</div>
-          <div class="p-price">$39</div>
-          <div class="p-note">per year · renews when you choose</div>
+          <div class="p-price">$19</div>
+          <div class="p-note">per year · every quarter included</div>
         </button>
         <button class="plan" data-plan="lifetime">
-          <div class="p-name">Founding lifetime</div>
-          <div class="p-price">$49</div>
+          <div class="p-name">Lifetime</div>
+          <div class="p-price">$29</div>
           <div class="p-note">one payment, all future quarters</div>
         </button>
       </div>
       <a class="btn btn-primary btn-lg" id="buyBtn" style="width:100%">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12l-2 5H8z"/><path d="M4 7h16l-1.4 12.2A2 2 0 0116.6 21H7.4a2 2 0 01-2-1.8L4 7z"/></svg>
-        <span id="buyBtnText">Buy on Gumroad — $39/year</span>
+        <span id="buyBtnText">Buy on Gumroad — $9 / quarter</span>
       </a>
       <div id="setupNote" class="form-msg info" style="margin-top:10px"></div>
       <div style="display:flex;align-items:center;gap:12px;margin:20px 0 12px">

@@ -344,15 +344,18 @@
     if (clr) clr.addEventListener("click", (e) => { e.preventDefault(); S.imports = { eld: null, fuel: null }; rebuildUnits(); persist(); renderAll(); U.toast("Imported files removed.", "ok"); });
   }
 
+  const PLAN_LABEL = { quarter: "1-quarter pass", annual: "annual", lifetime: "lifetime" };
+
   function renderProUi() {
     const pro = QF.pro.isPro();
     const st = QF.pro.status();
-    $("#proBtnText").textContent = pro ? "Pro · " + (st.plan === "lifetime" ? "lifetime" : "annual") : "Get Pro";
+    const planName = PLAN_LABEL[st.plan] || "active";
+    $("#proBtnText").textContent = pro ? "Pro · " + planName : "Get Pro";
     $("#proBtn").classList.toggle("btn-primary", !pro);
     $("#proBtn").classList.toggle("btn-pro", pro);
     const badge = $("#proStateBadge");
     badge.innerHTML = pro
-      ? '<span class="dot"></span> Pro plan · ' + (st.plan === "lifetime" ? "founding lifetime" : "annual")
+      ? '<span class="dot"></span> Pro plan · ' + planName
       : '<span class="dot" style="background:var(--dim);box-shadow:none"></span> Free plan · top 3 jurisdictions';
     $$("[data-pro-lock]").forEach((el) => { el.style.display = pro ? "none" : "inline"; });
     $("#lockNote").hidden = pro || !(S.calc && S.calc.lines && S.calc.lines.length > 3);
@@ -451,11 +454,18 @@
   }
 
   /* ------------------------------------------------------------- pro modal */
-  let chosenPlan = "annual";
+  let chosenPlan = "quarter";
+
+  const PLAN_SUFFIX = { quarter: " / quarter", annual: "/year", lifetime: " once" };
+
+  function planUrl(plan) {
+    const cfg = window.QF_CONFIG.gumroad;
+    return cfg[plan + "Url"] || cfg.annualUrl || "";
+  }
 
   function planPrice(plan) {
-    const p = window.QF_CONFIG.prices[plan] || {};
-    return (p.label || (plan === "annual" ? "$39" : "$49")) + (plan === "annual" ? "/year" : " once");
+    const p = window.QF_CONFIG.prices[plan] || window.QF_CONFIG.prices.annual || {};
+    return (p.label || "") + (PLAN_SUFFIX[plan] || "");
   }
 
   function openPro(reason) {
@@ -464,7 +474,7 @@
       ? reason + " is part of Pro — one license, every truck, every quarter."
       : "One license, every truck, every quarter. No account, no subscription trap.";
     $$(".plan").forEach((b) => b.classList.toggle("sel", b.dataset.plan === chosenPlan));
-    const url = chosenPlan === "annual" ? cfg.annualUrl : cfg.lifetimeUrl;
+    const url = planUrl(chosenPlan);
     const buy = $("#buyBtn");
     buy.href = url || "#";
     $("#buyBtnText").textContent = (url ? "Buy on Gumroad — " : "Checkout link pending — ") + planPrice(chosenPlan);
@@ -736,14 +746,12 @@
     $$(".plan").forEach((b) => b.addEventListener("click", () => {
       chosenPlan = b.dataset.plan;
       $$(".plan").forEach((x) => x.classList.toggle("sel", x === b));
-      const cfg = window.QF_CONFIG.gumroad;
-      const url = chosenPlan === "annual" ? cfg.annualUrl : cfg.lifetimeUrl;
+      const url = planUrl(chosenPlan);
       $("#buyBtn").href = url || "#";
       $("#buyBtnText").textContent = (url ? "Buy on Gumroad — " : "Checkout link pending — ") + planPrice(chosenPlan);
     }));
     $("#buyBtn").addEventListener("click", (e) => {
-      const cfg = window.QF_CONFIG.gumroad;
-      const url = chosenPlan === "annual" ? cfg.annualUrl : cfg.lifetimeUrl;
+      const url = planUrl(chosenPlan);
       if (!url) { e.preventDefault(); U.toast("Checkout isn't configured yet (config.js).", "bad"); }
     });
     $("#btnActivate").addEventListener("click", activate);

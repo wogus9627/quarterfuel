@@ -13,16 +13,19 @@ window.QF_CONFIG = {
     productId: "_CG6hOcheP5UP0eOmwcLjQ==",
 
     // Public product links, one per version (option = Gumroad version id).
+    // Cheapest version first — Gumroad preselects the first one on the product page.
+    quarterUrl: "https://labcraftdigital.gumroad.com/l/quarterfuel-pro?option=pqlLSikbgFB7G7nmjChz-Q%3D%3D",
     annualUrl: "https://labcraftdigital.gumroad.com/l/quarterfuel-pro?option=s0DYFgxY2j4AwPjKDa7scA%3D%3D",
-    lifetimeUrl: "https://labcraftdigital.gumroad.com/l/quarterfuel-pro?option=pqlLSikbgFB7G7nmjChz-Q%3D%3D",
+    lifetimeUrl: "https://labcraftdigital.gumroad.com/l/quarterfuel-pro?option=E9mJ7csz_udT8AtVtg9jng%3D%3D",
 
     // Gumroad's license verification endpoint. Leave as-is.
     verifyUrl: "https://api.gumroad.com/v2/licenses/verify"
   },
 
   prices: {
-    annual: { label: "$39", note: "per year" },
-    lifetime: { label: "$49", note: "one payment" }
+    quarter: { label: "$9", note: "one quarter" },
+    annual: { label: "$19", note: "per year" },
+    lifetime: { label: "$29", note: "one payment" }
   },
 
   // Optional: support / refund contact shown in the purchase modal.
@@ -33,5 +36,5 @@ window.QF_CONFIG = {
   // Extra offline grace after a failed re-check (days).
   offlineGraceDays: 45,
 
-  version: "1.0.1"
+  version: "1.0.2"
 };
