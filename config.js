@@ -35,6 +35,8 @@ window.QF_CONFIG = {
   reverifyDays: 30,
   // Extra offline grace after a failed re-check (days).
   offlineGraceDays: 45,
+  // A "quarter" pass covers the quarter it was bought in plus a grace month (days).
+  quarterDays: 120,
 
-  version: "1.0.2"
+  version: "1.0.3"
 };

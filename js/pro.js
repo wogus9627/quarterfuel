@@ -27,10 +27,18 @@
     return (Date.now() - new Date(rec.verifiedAt).getTime()) / 86400000;
   }
 
+  function planAgeDays(rec) {
+    const from = rec.activatedAt || rec.verifiedAt;
+    if (!from) return Infinity;
+    return (Date.now() - new Date(from).getTime()) / 86400000;
+  }
+
   function isPro() {
     const rec = load();
     if (!rec) return false;
     if (rec.plan === "lifetime") return true;
+    // a one-quarter pass covers the quarter it was bought in, plus a grace month
+    if (rec.plan === "quarter") return planAgeDays(rec) <= (window.QF_CONFIG.quarterDays || 120);
     // annual / unknown: trust a recent check, plus offline grace after that
     return ageDays(rec) <= (window.QF_CONFIG.reverifyDays || 30) + (window.QF_CONFIG.offlineGraceDays || 45);
   }
@@ -38,7 +46,7 @@
   function status() {
     const rec = load();
     if (!rec) return { pro: false, plan: null };
-    return { pro: isPro(), plan: rec.plan, key: rec.key, verifiedAt: rec.verifiedAt };
+    return { pro: isPro(), plan: rec.plan, key: rec.key, verifiedAt: rec.verifiedAt, activatedAt: rec.activatedAt || rec.verifiedAt };
   }
 
   function emit() { listeners.forEach((fn) => { try { fn(isPro()); } catch (e) {} }); }
@@ -84,9 +92,12 @@
     }
 
     const resolvedPlan = plan || (p.variants ? "annual" : "annual");
+    const prev = load();
     const rec = {
       key,
       plan: resolvedPlan,
+      // kept across re-checks so a one-quarter pass cannot renew itself by re-verifying
+      activatedAt: (prev && prev.key === key && prev.activatedAt) || new Date().toISOString(),
       verifiedAt: new Date().toISOString(),
       saleId: p.sale_id || null,
       variant: (p.variants && Object.keys(p.variants)[0]) || (p.variant_name || null)

@@ -356,7 +356,9 @@
     const badge = $("#proStateBadge");
     badge.innerHTML = pro
       ? '<span class="dot"></span> Pro plan · ' + planName
-      : '<span class="dot" style="background:var(--dim);box-shadow:none"></span> Free plan · top 3 jurisdictions';
+      : (st.plan === "quarter"
+        ? '<span class="dot" style="background:var(--dim);box-shadow:none"></span> 1-quarter pass ended · renew to unlock the full table'
+        : '<span class="dot" style="background:var(--dim);box-shadow:none"></span> Free plan · top 3 jurisdictions');
     $$("[data-pro-lock]").forEach((el) => { el.style.display = pro ? "none" : "inline"; });
     $("#lockNote").hidden = pro || !(S.calc && S.calc.lines && S.calc.lines.length > 3);
   }

@@ -107,7 +107,7 @@ with sync_playwright() as p:
           <span style="padding:7px 14px;border:1px solid #233040;border-radius:999px;background:#111821">Nothing uploaded</span>
           <span style="padding:7px 14px;border:1px solid #233040;border-radius:999px;background:#111821">Official 4Q2026 matrix</span>
           <span style="padding:7px 14px;border:1px solid #233040;border-radius:999px;background:#111821">No account</span>
-          <span style="margin-left:auto;font-family:ui-monospace,monospace;color:#ffb020">$39 / year</span>
+          <span style="margin-left:auto;font-family:ui-monospace,monospace;color:#ffb020">$9 / quarter</span>
         </div>
       </div>
     </body></html>""")
