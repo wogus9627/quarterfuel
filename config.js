@@ -23,9 +23,9 @@ window.QF_CONFIG = {
   },
 
   prices: {
-    quarter: { label: "$9", note: "one quarter" },
-    annual: { label: "$19", note: "per year" },
-    lifetime: { label: "$29", note: "one payment" }
+    quarter: { label: "$3", note: "one quarter" },
+    annual: { label: "$9", note: "per year" },
+    lifetime: { label: "$15", note: "one payment" }
   },
 
   // Optional: support / refund contact shown in the purchase modal.
